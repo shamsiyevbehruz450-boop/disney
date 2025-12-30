@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>warner</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background-color: dimgray;
+            margin: 0;
+            padding: 0;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        /* Oldingi navbar (Warner Bros. uslubi) */
+        .wb-navbar {
+            background-color: #000 !important;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .wb-navbar .navbar-brand img {
+            height: 45px;
+        }
+
+        .wb-navbar .nav-link {
+            color: white !important;
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px !important;
+            transition: color 0.3s;
+        }
+
+        .wb-navbar .nav-link:hover {
+            color: #ccc !important;
+        }
+
+        .wb-navbar .nav-link i {
+            font-size: 20px;
+        }
+
+        .wb-navbar .search-icon {
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .wb-navbar .search-icon:hover {
+            color: #ccc;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* Yangi qismlar: Warner Bros. uslubidagi carousel va sections */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 60px 0 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: -60px;
+            top: 50%;
+            width: 40px;
+            height: 2px;
+            background-color: white;
+        }
+
+        /* Horizontal scroll carousel */
+        .movie-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 20px;
+            padding: 20px 0;
+            scrollbar-width: none;
+            /* Firefox uchun */
+            width: 1200px;
+        }
+
+        .movie-carousel::-webkit-scrollbar {
+            display: none;
+            /* Chrome/Safari uchun */
+        }
+
+        .movie-item {
+            flex: 0 0 250px;
+            /* Poster kengligi */
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .movie-item:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .movie-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .movie-info {
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        .movie-info small {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .movie-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 20;
+        }
+
+        .carousel-controls.left {
+            left: 10px;
+        }
+
+        .carousel-controls.right {
+            right: 10px;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #111;
+            color: #fff;
+        }
+
+        footer {
+            background-color: #000;
+            padding: 30px 50px;
+            font-size: 14px;
+
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            margin-right: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: #aaa;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        /* Hoverda ikonka rangi oq bo'lib yonadi */
+        .social-links a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            text-decoration: none;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        /* Hoverda link rangi oq bo'ladi */
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .legal-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .legal-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 12px;
+            transition: color 0.3s ease;
+        }
+
+        /* Hoverda legal linklar och kulrang bo'ladi */
+        .legal-links a:hover {
+            color: #aaa;
+        }
+
+        /* Mobil uchun */
+        @media (max-width: 768px) {
+
+            .footer-top,
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .social-links {
+                order: -1;
+            }
+        }
+
+        /* .carousel-inner {
+            width: 1250px;
+        }
+
+        #a3 {
+            width: 1250px;
+        }
+
+        .active {
+            width: 1200px;
+        }
+
+        .carouselExampleCaptions {
+            width: 1250px;
+        }
+        .fot{
+            width: 1250px;
+        } */
+         .movie-carousel {
+    
+    width: 100%;  /* o'zgartirildi */
+}
+
+.carousel-inner {
+    width: 100% !important;  /* o'zgartirildi */
+}
+
+#a3 {
+    width: 100% !important;  /* o'zgartirildi */
+}
+
+.active {
+    width: 100%;  /* o'zgartirildi */
+}
+
+.carouselExampleCaptions {
+    width: 100% !important;  /* o'zgartirildi */
+}
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg wb-navbar" id="a3">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="#">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/64/Warner_Bros_logo.svg" alt="Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#wbNavbarContent"
+                aria-controls="wbNavbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="wbNavbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-film"></i> Movies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-tv"></i> TV Shows</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-controller"></i> Games & Apps</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-star"></i> Brands</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-collection"></i> Collections</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-newspaper"></i> Press Releases</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-ticket-perforated"></i> Experiences</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-bag"></i> Shop</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-search search-icon"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <br>
+    <div id="carouselExampleCaptions" class="carousel slide">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+                aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://avatars.mds.yandex.net/i?id=d753a620b24c86adebe46ee9e6a93b8dc7b7bf2770abe83a-4115767-images-thumbs&n=13"
+                    class="d-block w-100" alt="...">
+                <div class="carousel-caption d-none d-md-block">
+                    <h1>Tazarru</h1>
+                    <p>kechqurun ko'rish tavsiya etilmaydi</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://avatars.mds.yandex.net/i?id=434a53579c376c713a6588d01aae501d838797bb-5220345-images-thumbs&n=13"
+                    class="d-block w-100" alt="...">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>armon</h5>
+                    <p>uxlashdan oldin ko'rmang</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://avatars.mds.yandex.net/i?id=d3e5b6d0ace35704a83db6801b53480ed65db891-9730803-images-thumbs&n=13"
+                    class="d-block w-100" alt="...">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>jahonat</h5>
+                    <p>hayot uchun havfli</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+    <br>
+    <div class="row" style="gap: 25px;margin-left: 40px;margin: 10px 10px 10px;width:1700px;">
+        <div class="card" style="width: 18rem;">
+            <img src="https://avatars.mds.yandex.net/i?id=09cff64426806e05a2ccb27403069e517e6308e4-8453627-images-thumbs&n=13"
+                class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">Taxi 2</h5>
+                <p class="card-text">juda zo'r.</p>
+                <a href="https://www.youtube.com/watch?v=uVOzRWkMy7E" class="btn btn-primary">Watch now</a>
+            </div>
+        </div>
+        <div class="card" style="width: 18rem;">
+            <img src="https://avatars.mds.yandex.net/i?id=695cc1bbf2d18fc71796bdd052e05ec6c1a788c9-9265621-images-thumbs&n=13"
+                class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">sisu</h5>
+                <p class="card-text">juda zo'r.</p>
+                <a href="https://www.youtube.com/watch?v=LWpnl1O5OI4" class="btn btn-primary">Watch now</a>
+            </div>
+        </div>
+        <div class="card" style="width: 18rem;">
+            <img src="https://avatars.mds.yandex.net/i?id=56dc4705061da863fdc8e8a9e7271752ce99d08b-16118540-images-thumbs&n=13"
+                class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">Spiderman</h5>
+                <p class="card-text">juda zo'r</p>
+                <a href="https://www.youtube.com/watch?v=mBrUx6M6R7U" class="btn btn-primary">Watch now</a>
+            </div>
+        </div>
+        <div class="card" style="width: 18rem;">
+            <img src="https://avatars.mds.yandex.net/i?id=6a03005b01d47415bbc35e9901c31ce8c8a0206d-10932829-images-thumbs&n=13"
+                class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">tony-stark</h5>
+                <p class="card-text">juda zo'r.</p>
+                <a href="https://www.youtube.com/watch?v=d6FtpLqH1Rw" class="btn btn-primary">Watch now</a>
+            </div>
+        </div>
+        <div class="row" style="gap: 25px;">
+            <div class="card" style="width: 18rem;">
+                <img src="https://avatars.mds.yandex.net/i?id=73cc2fec7fff3f76c10bb213c64212c51e820d41-10964795-images-thumbs&n=13"
+                    class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">gari-poter</h5>
+                    <p class="card-text">Juda zo'r boshqa gap yo'q</p>
+                    <a href="https://www.youtube.com/watch?v=Q0D8yAy0Th4" class="btn btn-primary">Watch now</a>
+                </div>
+            </div>
+            <div class="card" style="width: 18rem;">
+                <img src="https://avatars.mds.yandex.net/i?id=74d2a7efe7d1869503e03d1c943f046f0eeb74bd-9151019-images-thumbs&n=13"
+                    class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">howgard</h5>
+                    <p class="card-text">boshqa gap yo'q</p>
+                    <a href="https://www.youtube.com/watch?v=U_FTs4VHl9U&t=3s" class="btn btn-primary">Watch now</a>
+                </div>
+            </div>
+            <div class="card" style="width: 18rem;">
+                <img src="https://avatars.mds.yandex.net/i?id=e96f1132d36cf71ca1571f705287ded298fe250c-12623317-images-thumbs&n=13"
+                    class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">My float london</h5>
+                    <p class="card-text">Juda zo'r tarbiyali kino</p>
+                    <a href="https://www.youtube.com/watch?v=y3x6alUefR8&t=28s" class="btn btn-primary">Watch
+                        now</a>
+                </div>
+            </div>
+            <div class="card" style="width: 18rem;">
+                <img src="https://avatars.mds.yandex.net/i?id=2ef66bd91217a0829913a213adeb00f187842d68-4231391-images-thumbs&n=13"
+                    class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">gambit</h5>
+                    <p class="card-text">Ko'rmaganman</p>
+                    <a href="https://www.youtube.com/watch?v=e5XLVTpxeCU" class="btn btn-primary">Watch now</a>
+                </div>
+            </div>
+            <div class="row" style="gap: 25px;">
+                <div class="card" style="width: 18rem;">
+                    <img src="https://avatars.mds.yandex.net/i?id=c2a600a49053e7dd7fa839b5ee2e5cb6c6b837c3-4078469-images-thumbs&n=13"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">barben</h5>
+                        <p class="card-text">Aqilli fikr juda ko'p</p>
+                        <a href="https://www.youtube.com/watch?v=qoXIVt8H-Oc" class="btn btn-primary">Watch now</a>
+                    </div>
+                </div>
+                <div class="card" style="width: 18rem;">
+                    <img src="https://avatars.mds.yandex.net/i?id=4e7ad606f58cb6c774b095346661dbc0668cd5c5-6356264-images-thumbs&n=13"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">English</h5>
+                        <p class="card-text">Mativatsionniy kino</p>
+                        <a href="https://www.youtube.com/watch?v=NdpgEJVIJiE&t=10s" class="btn btn-primary">Watch
+                            now</a>
+                    </div>
+                </div>
+                <div class="card" style="width: 18rem;">
+                    <img src="https://avatars.mds.yandex.net/i?id=744a7a63b51948d6f02582e9486d2db41d5de087-8410613-images-thumbs&n=13"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">007</h5>
+                        <p class="card-text">Juda zo'r</p>
+                        <a href="https://www.youtube.com/watch?v=9tLziA3F88g&t=25s" class="btn btn-primary">Watch
+                            now</a>
+                    </div>
+                </div>
+                <div class="card" style="width: 18rem;">
+                    <img src="https://avatars.mds.yandex.net/i?id=e2537692a93f14476ac24354ce83f2ccec9acda9-11723847-images-thumbs&n=13"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">flipped</h5>
+                        <p class="card-text"> kino</p>
+                        <a href="https://www.youtube.com/watch?v=mlKmbLDR4gQ" class="btn btn-primary">Watch now</a>
+                    </div>
+                </div>
+                <div class="row" style="gap: 25px;">
+                    <div class="card" style="width: 18rem;">
+                        <img src="https://avatars.mds.yandex.net/i?id=1e3eb2d35a7dc60b61b2d63fd09930c399c701c4-5236416-images-thumbs&n=13"
+                            class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">gorse</h5>
+                            <p class="card-text"> kino</p>
+                            <a href="https://www.youtube.com/watch?v=xAD2qbHeYTI" class="btn btn-primary">Watch
+                                now</a>
+                        </div>
+                    </div>
+                    <div class="card" style="width: 18rem;">
+                        <img src="https://avatars.mds.yandex.net/i?id=b38b3878326951190a4a99d56914db08996b576f-5513384-images-thumbs&n=13"
+                            class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">convert</h5>
+                            <p class="card-text">shavqatsiz kino</p>
+                            <a href="https://www.youtube.com/watch?v=qE3mXCFItKs&t=84s" class="btn btn-primary">Watch
+                                now</a>
+                        </div>
+                    </div>
+                    <div class="card" style="width: 18rem;">
+                        <img src="https://avatars.mds.yandex.net/i?id=da339b57c85846019231cf8bd5ad6a3e655e080f-13079178-images-thumbs&n=13"
+                            class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">vingli</h5>
+                            <p class="card-text"> yoshlar</p>
+                            <a href="https://www.youtube.com/watch?v=HsumO0KPsoQ" class="btn btn-primary">Watch
+                                now</a>
+                        </div>
+                    </div>
+                    <div class="card" style="width: 18rem;">
+                        <img src="https://avatars.mds.yandex.net/i?id=41ec23d3f05e46db1d25c158d9330d6369dceb3d-9205558-images-thumbs&n=13"
+                            class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">john</h5>
+                            <p class="card-text">Bolta havfli qurol</p>
+                            <a href="https://www.youtube.com/watch?v=pHgL6_5XEig" class="btn btn-primary">Watch
+                                now</a>
+                        </div>
+                    </div>
+                </div>
+                <br><br>
+                <footer style="width: 1250px; padding: 0 ;margin: 0;margin-left: -35px;margin-top: 15px;">
+                        <div class="footer-top" style="width: 1200px;">
+                            <div class="footer-logo">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Warner_Bros_logo.svg/320px-Warner_Bros_logo.svg.png"
+                                    alt="Warner Bros Logo">
+                                <span>TM & © 2025 Warner Bros. Entertainment Inc. All rights reserved.</span>
+                            </div>
+
+                            <div class="social-links">
+                                <span style="color:#aaa; margin-right:15px;">Follow Us</span>
+                                <a href="#">f</a> <!-- Facebook -->
+                                <a href="#">t</a> <!-- X/Twitter -->
+                                <a href="#">p</a> <!-- Pinterest -->
+                                <a href="#">i</a> <!-- Instagram -->
+                                <a href="#">in</a> <!-- LinkedIn -->
+                                <a href="#">y</a> <!-- YouTube -->
+                            </div>
+                        </div>
+
+                        <!-- Footer Bottom -->
+                        <div class="footer-bottom" style="width: 1200px;">
+                            <div class="footer-links">
+                                <a href="#">Company</a>
+                                <a href="#">WB Services</a>
+                                <a href="#">Press Releases</a>
+                                <a href="#">WBD Careers</a>
+                                <a href="#">International</a>
+                                <a href="#">Help</a>
+                            </div>
+
+                            <div class="legal-links">
+                                <a href="#">Terms of Use</a>
+                                <a href="#">Privacy Policy</a>
+                                <a href="#">Sourced Traffic Disclosure</a>
+                                <a href="#">Ad Choices</a>
+                                <a href="#">Accessibility</a>
+                                <a href="#">Cookie Settings</a>
+                            </div>
+                        </div>
+                </footer>
+            </div>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
